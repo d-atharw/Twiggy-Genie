@@ -1,9 +1,9 @@
-
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import select, func, text
 from sqlalchemy.orm import Session
 from contextlib import asynccontextmanager
 
+from backend.app.routes_chat import router as chat_router
 from backend.app.mcp_server import mcp, mcp_app
 from backend.app.database import get_db
 from backend.app.models import Restaurant, Dish
@@ -21,9 +21,11 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan
 )
+
 app.include_router(auth_router)
 app.include_router(commerce_router)
 app.include_router(orders_router)
+app.include_router(chat_router)
 
 @app.get("/")
 def root():

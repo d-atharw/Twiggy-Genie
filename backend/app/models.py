@@ -183,3 +183,20 @@ class Order(Base):
     cancelled_at: Mapped[int | None] = mapped_column(
         Integer, nullable=True
     )
+
+
+class ChatState(Base):
+    __tablename__ = "chat_states"
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id"),
+        primary_key=True
+    )
+
+    history: Mapped[list] = mapped_column(
+        JSON, default=list
+    )
+
+    pending_preview: Mapped[dict | None] = mapped_column(
+        JSON, nullable=True
+    )
