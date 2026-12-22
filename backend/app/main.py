@@ -6,13 +6,14 @@ from sqlalchemy.orm import Session
 from backend.app.database import get_db
 from backend.app.models import Restaurant, Dish
 from backend.app.routes_auth import router as auth_router
-
+from backend.app.routes_commerce import router as commerce_router
 app = FastAPI(
     title="Twiggy Genie API",
     description="AI-powered food ordering over MCP",
     version="0.1.0"
 )
 app.include_router(auth_router)
+app.include_router(commerce_router)
 
 @app.get("/")
 def root():
