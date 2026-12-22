@@ -100,3 +100,86 @@ class User(Base):
         Boolean,
         default=False
     )
+
+
+class Cart(Base):
+    __tablename__ = "carts"
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id"),
+        primary_key=True
+    )
+
+    version: Mapped[int] = mapped_column(
+        Integer, default=0
+    )
+
+    spending_limit: Mapped[int | None] = mapped_column(
+        Integer, nullable=True
+    )
+
+
+class CartItem(Base):
+    __tablename__ = "cart_items"
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("carts.user_id"),
+        primary_key=True
+    )
+
+    dish_id: Mapped[str] = mapped_column(
+        ForeignKey("dishes.id"),
+        primary_key=True
+    )
+
+    quantity: Mapped[int] = mapped_column(Integer)
+
+
+class OrderConfirmation(Base):
+    __tablename__ = "order_confirmations"
+
+    id: Mapped[str] = mapped_column(
+        String(64), primary_key=True
+    )
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id"), index=True
+    )
+
+    fingerprint: Mapped[str] = mapped_column(String(64))
+
+    expires_at: Mapped[int] = mapped_column(Integer)
+
+    stage: Mapped[int] = mapped_column(
+        Integer, default=1
+    )
+
+    consumed: Mapped[bool] = mapped_column(
+        Boolean, default=False
+    )
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[str] = mapped_column(
+        String(36),
+        primary_key=True,
+        default=lambda: str(uuid4())
+    )
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id"), index=True
+    )
+
+    items: Mapped[list] = mapped_column(JSON)
+
+    total: Mapped[int] = mapped_column(Integer)
+
+    address: Mapped[str] = mapped_column(Text)
+
+    placed_at: Mapped[int] = mapped_column(Integer)
+
+    cancelled_at: Mapped[int | None] = mapped_column(
+        Integer, nullable=True
+    )
