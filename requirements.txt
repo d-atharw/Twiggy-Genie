@@ -8,7 +8,7 @@ pydantic-settings
 pyjwt
 pwdlib[argon2]
 email-validator
-mcp
+mcp>=1.29,<2
 google-genai
 pytest
 httpx
