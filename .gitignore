@@ -7,7 +7,7 @@ __pycache__/
 .env
 .env.local
 .env.*
-!.env.example
+.env.example
 *.db
 *.sqlite3
 node_modules/
