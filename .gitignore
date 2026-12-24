@@ -1,0 +1,18 @@
+@'
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.local
+.env.*
+!.env.example
+*.db
+*.sqlite3
+node_modules/
+dist/
+.vscode/
+data/*.zip
+data/twiggy_genie_v1/
+'@ | Set-Content -LiteralPath .gitignore -Encoding ascii
