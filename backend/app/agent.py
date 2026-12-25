@@ -4,6 +4,7 @@ import json
 import os
 import re
 import time
+import token
 
 from google import genai
 from google.genai import types
@@ -173,7 +174,11 @@ async def run_agent(token, profile, message):
         answer = ""
         order = None
 
+        print("[Genie] Connecting to MCP...", flush=True)
+
         async with connect_mcp(token) as session:
+
+            print("[Genie] MCP connected", flush=True)
 
             # Handle real user approval outside the LLM.
             if pending and normalized in YES_WORDS:
@@ -327,7 +332,9 @@ async def run_agent(token, profile, message):
                         "Gemini configuration is missing"
                     )
 
+                print("[Genie] Discovering tools...", flush=True)
                 discovery = await session.list_tools()
+                print("[Genie] Tools discovered", flush=True)
 
                 declarations = [
                     types.FunctionDeclaration(
@@ -392,9 +399,10 @@ async def run_agent(token, profile, message):
                 request_budget = extract_budget(message)
                 cart_changed = False
 
-                async with genai.Client(
-                    api_key=key
-                ).aio as client:
+                with genai.Client(
+                    api_key=key,
+                    http_options=types.HttpOptions(timeout=45000)
+                ) as client:
 
                     for _ in range(8):
 
@@ -402,38 +410,33 @@ async def run_agent(token, profile, message):
                         round_text = ""
                         usage = None
 
-                        stream = await (
-                            client.models.generate_content_stream(
-                                model=model,
-                                contents=contents,
-                                config=config
-                            )
+                        print("[Genie] Calling Gemini...", flush=True)
+
+                        response = await run_in_threadpool(
+                            client.models.generate_content,
+                            model=model,
+                            contents=contents,
+                            config=config
                         )
 
-                        async for chunk in stream:
+                        print("[Genie] Gemini responded", flush=True)
 
-                            if chunk.usage_metadata:
-                                usage = chunk.usage_metadata
+                        usage = response.usage_metadata
 
-                            if not chunk.candidates:
-                                continue
+                        if response.candidates:
+                            content = response.candidates[0].content
 
-                            content = chunk.candidates[0].content
+                            if content and content.parts:
+                                parts = content.parts
 
-                            if not content or not content.parts:
-                                continue
+                                for part in parts:
+                                    if part.text and not part.thought:
+                                        round_text += part.text
 
-                            for part in content.parts:
-
-                                parts.append(part)
-
-                                if part.text and not part.thought:
-                                    round_text += part.text
-
-                                    yield {
-                                        "type": "text_delta",
-                                        "text": part.text
-                                    }
+                                        yield {
+                                            "type": "text_delta",
+                                            "text": part.text
+                                        }
 
                         if usage:
                             input_tokens += (
