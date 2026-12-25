@@ -91,3 +91,88 @@ def cancel(
     user: User = Depends(get_current_user)
 ):
     return cancel_order(db, user, order_id)
+
+import asyncio
+import json
+
+from sqlalchemy import select
+from fastapi.responses import StreamingResponse
+from fastapi.security import HTTPAuthorizationCredentials
+from starlette.concurrency import run_in_threadpool
+
+from backend.app.database import SessionLocal
+from backend.app.models import Order
+from backend.app.orders import order_response
+
+from backend.app.auth import (
+    bearer_scheme,
+    authenticate_token,
+    unauthorized
+)
+
+
+@router.get("/orders", response_model=list[OrderResponse])
+def list_orders(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    orders = db.scalars(
+        select(Order)
+        .where(Order.user_id == user.id)
+        .order_by(Order.placed_at.desc())
+        .limit(20)
+    ).all()
+
+    return [order_response(order) for order in orders]
+
+
+@router.get("/orders/{order_id}/events")
+async def order_events(
+    order_id: str,
+    credentials: HTTPAuthorizationCredentials | None = Depends(
+        bearer_scheme
+    )
+):
+    if credentials is None:
+        raise unauthorized()
+
+    token = credentials.credentials
+
+    def read_order():
+        with SessionLocal() as db:
+            user = authenticate_token(token, db)
+
+            return track_order(
+                db, user, order_id
+            ).model_dump()
+
+    first = await run_in_threadpool(read_order)
+
+    async def events():
+        current = first
+        previous_status = None
+
+        while True:
+            if current["status"] != previous_status:
+
+                yield "data: " + json.dumps(current) + "\n\n"
+
+                previous_status = current["status"]
+
+            if current["status"] in {
+                "DELIVERED", "CANCELLED"
+            }:
+                break
+
+            await asyncio.sleep(2)
+
+            current = await run_in_threadpool(read_order)
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no"
+        }
+    )

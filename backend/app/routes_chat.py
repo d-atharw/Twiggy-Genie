@@ -103,3 +103,40 @@ async def chat(
             "X-Accel-Buffering": "no"
         }
     )
+import time
+
+from backend.app.chat_memory import load_state
+
+
+@router.get("/chat/state")
+async def chat_state(
+    credentials: HTTPAuthorizationCredentials | None = Depends(
+        bearer_scheme
+    )
+):
+    if credentials is None:
+        raise unauthorized()
+
+    profile = await run_in_threadpool(
+        load_profile,
+        credentials.credentials
+    )
+
+    history, pending = await run_in_threadpool(
+        load_state,
+        profile["id"]
+    )
+
+    preview = None
+
+    if pending and pending["expires_at"] > time.time():
+        preview = {
+            "cart": pending["cart"],
+            "expires_at": pending["expires_at"]
+        }
+
+    return {
+        "history": history,
+        "preview": preview
+    }
+    
