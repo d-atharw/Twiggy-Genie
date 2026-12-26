@@ -93,6 +93,11 @@ allowed_hosts.extend(
     if host.strip()
 )
 
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+if render_host:
+    allowed_hosts.append(render_host)
+
 mcp = FastMCP(
     name="Twiggy Genie",
 
@@ -114,9 +119,10 @@ mcp = FastMCP(
 
     auth=AuthSettings(
         issuer_url=os.getenv(
-            "MCP_BASE_URL",
-            "http://localhost:8000"
-        ),
+            "MCP_BASE_URL"
+        ) or os.getenv(
+            "RENDER_EXTERNAL_URL"
+        ) or "http://localhost:8000",
         resource_server_url=None,
         required_scopes=["twiggy:order"]
     ),

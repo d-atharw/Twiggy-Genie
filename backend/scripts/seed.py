@@ -72,6 +72,22 @@ def seed_database():
 
     Base.metadata.create_all(bind=engine)
 
+    with SessionLocal() as db:
+        restaurant_count = db.scalar(
+            select(func.count()).select_from(Restaurant)
+        )
+
+        dish_count = db.scalar(
+            select(func.count()).select_from(Dish)
+        )
+
+        if (
+            restaurant_count == len(restaurants)
+            and dish_count == len(dishes)
+        ):
+            print("Dataset already seeded. Skipping import.")
+            return
+        
     with SessionLocal.begin() as db:
 
         for restaurant in restaurants:
