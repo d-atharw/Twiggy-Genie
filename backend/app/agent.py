@@ -8,6 +8,7 @@ import token
 
 from google import genai
 from google.genai import types
+from google.genai import errors
 
 from starlette.concurrency import run_in_threadpool
 
@@ -148,6 +149,39 @@ def preview_text(cart):
 
     return "\n".join(lines)
 
+async def generate_with_retry(client, model, contents, config):
+    max_attempts = 3
+
+    for attempt in range(max_attempts):
+        try:
+            return await run_in_threadpool(
+                client.models.generate_content,
+                model=model,
+                contents=contents,
+                config=config,
+            )
+
+        except errors.APIError as exc:
+            retryable = exc.code in (
+                429,
+                500,
+                502,
+                503,
+                504,
+            )
+
+            if not retryable or attempt == max_attempts - 1:
+                raise
+
+            delay = 15 * (2 ** attempt)
+
+            print(
+                f"[Genie] Gemini error {exc.code}. "
+                f"Retrying in {delay} seconds...",
+                flush=True,
+            )
+
+            await asyncio.sleep(delay)
 
 async def run_agent(token, profile, message):
 
@@ -412,11 +446,11 @@ async def run_agent(token, profile, message):
 
                         print("[Genie] Calling Gemini...", flush=True)
 
-                        response = await run_in_threadpool(
-                            client.models.generate_content,
+                        response = await generate_with_retry(
+                            client=client,
                             model=model,
                             contents=contents,
-                            config=config
+                            config=config,
                         )
 
                         print("[Genie] Gemini responded", flush=True)

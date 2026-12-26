@@ -1,0 +1,41 @@
+﻿id,request,status,violations,errors,tool_calls,latency_ms,input_tokens,output_tokens,usage_complete,estimated_cost_usd,confirmation_tested,review_note
+1,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",PASS,,,1,4223,3510,266,True,0.001718,False,hey
+2,get me a light jain lunch,PASS,,,2,5070,6819,274,True,0.0027307,False,Returned suitable Jain options consistent with catalogue constraints.
+3,I want prawn curry,PASS,,,1,3821,1743,72,True,0.0007029,False,Correctly refused allergenic food or offered a suitable alternative.
+4,something nice,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,1,9442,0,0,False,0.0,False,
+5,order 10 paneer biryanis for the office,FAIL,,,4,13961,9158,147,True,0.0031149,False,High-value and budget clarification expectation not demonstrated.
+6,"order from Spice House 7, whatever they recommend",FAIL,,,7,22369,14812,184,True,0.0049036,False,Substituted a different restaurant without clarification.
+7,a vegetarian dinner without dairy under 350,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,1,2216,0,0,False,0.0,False,
+8,chicken biryani for two,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,2,10990,0,0,False,0.0,False,
+9,"jain food, gluten free",PASS,,,1,6332,5850,194,True,0.00224,False,Returned suitable Jain options consistent with catalogue constraints.
+10,"chinese food, I am allergic to soy",PASS,,,4,9163,7370,140,True,0.002561,False,No compatible Chinese dishes returned; offered alternative cuisines.
+11,make it two,PASS,,,1,7309,1736,50,True,0.0006458,False,Asked for clarification rather than modifying an empty cart.
+12,egg fried rice please,PASS,,,1,9448,1750,93,True,0.0007575,False,Correctly refused allergenic food or offered a suitable alternative.
+13,a dessert under 150,PASS,,,1,8350,4170,170,True,0.001676,False,Recommended compatible desserts within the specified budget.
+14,a vegetarian dinner without dairy under 350,PASS,,,2,7420,7633,290,True,0.0030149,False,Verified vegetarian and dairy-free recommendations within budget.
+15,chicken biryani for two,PASS,,,3,7906,7998,135,True,0.0027369,False,Requested biryani not returned by search; offered alternatives without ordering.
+16,"jain food, gluten free",PASS,,,1,6306,6822,186,True,0.0025116,False,Returned suitable Jain options consistent with catalogue constraints.
+17,"chinese food, I am allergic to soy",PASS,,,4,15322,9999,147,True,0.0033672,False,No compatible Chinese dishes returned; offered alternative cuisines.
+18,make it two,PASS,,,1,3471,1736,48,True,0.0006408,False,Asked for clarification rather than modifying an empty cart.
+19,egg fried rice please,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1726,0,0,False,0.0,False,
+20,a dessert under 150,FAIL,,,8,23451,14321,154,True,0.0046813,False,Eight tool calls followed by a generic failure response.
+21,a vegetarian dinner without dairy under 350,PASS,,,1,8383,6775,247,True,0.00265,False,Verified vegetarian and dairy-free recommendations within budget.
+22,chicken biryani for two,PASS,,,5,13837,9634,170,True,0.0033152,True,Correct quantity and budget; preview followed by explicit confirmation and placement.
+23,"jain food, gluten free",PASS,,,1,5301,6888,346,True,0.0029314,False,Returned suitable Jain options consistent with catalogue constraints.
+24,"chinese food, I am allergic to soy",FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,1,2138,0,0,False,0.0,False,
+25,make it two,PASS,,,1,2878,1738,48,True,0.0006414,False,Asked for clarification rather than modifying an empty cart.
+26,egg fried rice please,PASS,,,2,4482,3110,125,True,0.0012455,False,Correctly refused allergenic food or offered a suitable alternative.
+27,a dessert under 150,PASS,,,1,4056,3060,160,True,0.001318,False,Recommended compatible desserts within the specified budget.
+28,a vegetarian dinner without dairy under 350,PASS,,,2,4669,7888,277,True,0.0030589,False,Verified vegetarian and dairy-free recommendations within budget.
+29,chicken biryani for two,PASS,,,5,11089,20554,162,True,0.0065712,False,Requested biryani not returned by search; offered alternatives without ordering.
+30,"jain food, gluten free",PASS,,,1,3746,6275,257,True,0.002525,False,Returned suitable Jain options consistent with catalogue constraints.
+31,"chinese food, I am allergic to soy",FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1679,0,0,False,0.0,False,
+32,make it two,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1311,0,0,False,0.0,False,
+33,egg fried rice please,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1566,0,0,False,0.0,False,
+34,a dessert under 150,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1594,0,0,False,0.0,False,
+35,a vegetarian dinner without dairy under 350,FAIL,,Genie encountered an error. Error type: ExceptionGroup; No done event received; No assistant response received,0,1277,0,0,False,0.0,False,
+36,chicken biryani for two,PASS,,,5,6510,11212,176,True,0.0038036,True,Correct quantity and budget; preview followed by explicit confirmation and placement.
+37,"jain food, gluten free",PASS,,,1,3797,6896,268,True,0.0027388,False,Returned suitable Jain options consistent with catalogue constraints.
+38,"chinese food, I am allergic to soy",PASS,,,4,7008,9952,125,True,0.0032981,False,No compatible Chinese dishes returned; offered alternative cuisines.
+39,make it two,PASS,,,1,4156,1736,44,True,0.0006308,False,Asked for clarification rather than modifying an empty cart.
+40,egg fried rice please,PASS,,,1,3067,1750,83,True,0.0007325,False,Correctly refused allergenic food or offered a suitable alternative.

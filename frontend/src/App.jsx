@@ -77,12 +77,18 @@ function ProfileFields({ profile = {} }) {
         </select>
       </label>
 
-      <label>Allergens
+      <label>
+        Allergens (optional)
         <input
           name="allergens"
           defaultValue={profile.allergens?.join(", ") || ""}
-          placeholder="peanut, dairy, gluten"
+          placeholder="Leave blank if none"
         />
+        <small className="muted">
+          Supported categories include peanut, dairy,
+          gluten, egg, soy, tree_nut and shellfish.
+          Separate multiple allergens with commas.
+        </small>
       </label>
 
       <label>Default budget (₹)
