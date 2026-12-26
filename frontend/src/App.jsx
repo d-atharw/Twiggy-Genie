@@ -1,4 +1,5 @@
-
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { useEffect, useRef, useState } from "react";
 import {
   Utensils,
@@ -611,13 +612,23 @@ function Dashboard({ token, onLogout }) {
                 <small>
                   {message.role === "user" ? "You" : "Genie"}
                 </small>
-                <p>{message.text}</p>
+                <div className="markdown-content">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {message.text}
+                  </ReactMarkdown>
+                </div>
               </div>
             ))}
 
             {draft && (
               <div className="message genie-message">
-                <p>{draft}<span className="cursor">▋</span></p>
+                <small>Genie</small>
+                <div className="markdown-content">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {draft}
+                  </ReactMarkdown>
+                  <span className="cursor">▋</span>
+                </div>
               </div>
             )}
 
