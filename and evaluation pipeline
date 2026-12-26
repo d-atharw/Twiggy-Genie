@@ -1,0 +1,24 @@
+ backend/app/agent.py                   |    40 [32m+[m[31m-[m
+ backend/app/agent_prompt.py            |    40 [32m+[m
+ backend/scripts/run_evals.py           |   375 [32m+[m
+ evals/data/dishes.json                 | 41260 [32m+++++++++++++++++++++++++++++++[m
+ evals/data/intents.json                |   572 [32m+[m
+ evals/data/restaurants.json            |  1562 [32m++[m
+ evals/results/results.csv              |    41 [32m+[m
+ evals/results/results.json             | 21617 [32m++++++++++++++++[m
+ evals/results/summary.md               |    30 [32m+[m
+ evals/results_reviewed/results.csv     |    41 [32m+[m
+ evals/results_reviewed/results.json    | 21617 [32m++++++++++++++++[m
+ evals/results_reviewed/summary.md      |    30 [32m+[m
+ evals/results_v2/results.csv           |    41 [32m+[m
+ evals/results_v2/results.json          | 17890 [32m++++++++++++++[m
+ evals/results_v2/summary.md            |    30 [32m+[m
+ evals/results_v2_reviewed/results.csv  |    41 [32m+[m
+ evals/results_v2_reviewed/results.json | 17890 [32m++++++++++++++[m
+ evals/results_v2_reviewed/summary.md   |    30 [32m+[m
+ evals/smoke/results.csv                |     4 [32m+[m
+ evals/smoke/results.json               |  1393 [32m++[m
+ evals/smoke/summary.md                 |    30 [32m+[m
+ frontend/src/App.jsx                   |    10 [32m+[m[31m-[m
+ twiggy.db                              |   Bin [31m479232[m -> [32m573440[m bytes
+ 23 files changed, 124579 insertions(+), 5 deletions(-)

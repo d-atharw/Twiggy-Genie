@@ -37,22 +37,38 @@ def download_dataset():
 
     print("Dataset ready.")
 
-
 def seed_database():
-    download_dataset()
+    bundled_data = ROOT / "evals" / "data"
 
-    with ZipFile(ZIP_PATH) as archive:
+    restaurants_path = bundled_data / "restaurants.json"
+    dishes_path = bundled_data / "dishes.json"
+
+    if restaurants_path.exists() and dishes_path.exists():
+        print("Loading bundled dataset...")
+
         restaurants = json.loads(
-            archive.read(
-                "twiggy_genie_v1/restaurants.json"
-            )
+            restaurants_path.read_text(encoding="utf-8-sig")
         )
 
         dishes = json.loads(
-            archive.read(
-                "twiggy_genie_v1/dishes.json"
-            )
+            dishes_path.read_text(encoding="utf-8-sig")
         )
+
+    else:
+        download_dataset()
+
+        with ZipFile(ZIP_PATH) as archive:
+            restaurants = json.loads(
+                archive.read(
+                    "twiggy_genie_v1/restaurants.json"
+                )
+            )
+
+            dishes = json.loads(
+                archive.read(
+                    "twiggy_genie_v1/dishes.json"
+                )
+            )
 
     Base.metadata.create_all(bind=engine)
 

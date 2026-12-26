@@ -14,9 +14,11 @@ from mcp.client.streamable_http import (
 @asynccontextmanager
 async def connect_mcp(token: str):
 
+    port = os.getenv("PORT", "8000")
+
     url = os.getenv(
         "MCP_INTERNAL_URL",
-        "http://127.0.0.1:8000/mcp"
+        f"http://127.0.0.1:{port}/mcp"
     )
 
     async with httpx.AsyncClient(

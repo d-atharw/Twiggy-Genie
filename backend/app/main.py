@@ -2,6 +2,9 @@ from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import select, func, text
 from sqlalchemy.orm import Session
 from contextlib import asynccontextmanager
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.app.routes_chat import router as chat_router
 from backend.app.mcp_server import mcp, mcp_app
@@ -27,10 +30,21 @@ app.include_router(commerce_router)
 app.include_router(orders_router)
 app.include_router(chat_router)
 
+FRONTEND_DIST = (
+    Path(__file__).resolve().parents[2]
+    / "frontend"
+    / "dist"
+)
+
+
 @app.get("/")
 def root():
-    return {"message": "Welcome to Twiggy Genie!"}
+    index_file = FRONTEND_DIST / "index.html"
 
+    if index_file.exists():
+        return FileResponse(index_file)
+
+    return {"message": "Welcome to Twiggy Genie!"}
 
 @app.get("/health")
 def health(db: Session = Depends(get_db)):
@@ -103,4 +117,11 @@ def get_menu(
         for d in dishes
     ]
     
+if (FRONTEND_DIST / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIST / "assets"),
+        name="frontend-assets"
+    )
+
 app.mount("/", mcp_app)
