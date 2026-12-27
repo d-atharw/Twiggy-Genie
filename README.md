@@ -244,43 +244,34 @@ Test the conversational agent:
 python -m backend.scripts.test_genie
 ```
 
-## Evaluation
+## Evaluation Results
 
-The evaluation pipeline uses the 40 sample intents provided with the competition dataset.
+Genie was evaluated against all 40 official dataset intents
+using Gemini 3.5 Flash Lite.
 
-Run an evaluation against the locally running backend:
+| Metric | Result |
+|---|---:|
+| Total intents | 40 |
+| Reviewed passes | 38 |
+| Reviewed failures | 2 |
+| Task success rate | 95% |
+| Cart/order constraint violations | 0 |
+| Execution errors | 0 |
+| Average tool calls | 1.45 |
+| Average latency | 7.47 seconds |
+| P95 latency | 13.96 seconds |
+| Estimated token cost | $0.07205 |
+| Backend/release tests | 29/29 |
 
-```bash
-python -m backend.scripts.run_evals --limit 40 --pause 2 --out evals/results
-```
+The results were reviewed against actual MCP responses
+and authoritative cart and order states.
 
-Review the generated results:
+Known limitations:
+- One injection test did not retrieve the target restaurant.
+- One response contained misleading multi-quantity pricing,
+  although no over-budget order was placed.
 
-```bash
-python -m backend.scripts.run_evals --review --out evals/results
-```
-
-### Recorded Evaluation Results
-
-| Metric | Initial Run | Improved Run |
-|---|---:|---:|
-| Total intents | 40 | 40 |
-| Successful intents | 27 | 34 |
-| Reviewed task success rate | 67.5% | 85% |
-| Observed hard cart constraint violations | 0 | 0 |
-| Execution errors | 10 | 0 |
-| Average tool calls | 1.95 | 1.75 |
-| Average latency | 6.77 s | 6.26 s |
-| P95 latency | 15.32 s | 9.94 s |
-| Estimated observed token cost | $0.07346 | $0.07822 |
-
-Success is based on reviewed task outcomes, not merely successful API responses.
-
-The initial evaluation revealed intermittent agent execution failures. Error handling and agent reliability were improved before the second evaluation.
-
-Further quantity-handling improvements were tested after the second evaluation. The complete evaluation was not rerun after those targeted changes, so the reported success rate remains 85%.
-
-Estimated token costs represent usage-based estimates rather than actual charges incurred on the free tier. The initial run had incomplete usage information for failed requests.
+Detailed reports are available in evals/final/.
 
 ## Deployment
 
